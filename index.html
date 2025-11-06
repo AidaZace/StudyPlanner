@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyBuddy - Focus, Learn, Succeed</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="images/study-removebg-preview.png" alt="logo">
+            </div>
+            <ul class="nav-links">
+                <li><a href="#tasks">Tasks</a></li>
+                <li><a href="#timer">Pomodoro</a></li>
+                <li><a href="#playlist">Playlist</a></li>
+            </ul>
+            <button class="dark-mode-toggle" id="darkModeToggle">
+                <span class="moon-icon">🌙</span>
+            </button>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1>Focus, Learn, Succeed — Together.</h1>
+    </header>
+
+    <main class="container">
+        <div class="content-grid" id="tasks">
+            <section class="add-task-section">
+                <h2>Add new task</h2>
+                <form id="taskForm">
+                    <div class="form-group">
+                        <label for="taskName">Task name</label>
+                        <input type="text" id="taskName" placeholder="Enter task name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" placeholder="Enter subject">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="dueDate">Due date</label>
+                            <input type="date" id="dueDate">
+                        </div>
+                        <div class="form-group">
+                            <label for="priority">Priority</label>
+                            <select id="priority" required>
+                                <option value="low">Low</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">Add task</button>
+                </form>
+            </section>
+
+            <section class="my-tasks-section">
+                <div class="tasks-header">
+                    <h2>My tasks</h2>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="active">Active</button>
+                        <button class="filter-btn" data-filter="complete">Complete</button>
+                    </div>
+                </div>
+                <div id="tasksList" class="tasks-list">
+                    <div class="task-item" data-priority="high">
+                        <div class="task-info">
+                            <span class="task-name">Task name</span>
+                            <span class="task-subject">Subject - Due Date - Priority</span>
+                        </div>
+                        <div class="task-actions">
+                            <button class="btn-icon complete-btn" title="Mark as complete">✓</button>
+                            <button class="btn-icon delete-btn" title="Delete task">✕</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <section class="pomodoro-section" id="timer">
+            <h2>Let's focus!</h2>
+            <div class="timer-container">
+                <div class="timer-display" id="timerDisplay">50:00</div>
+                <div class="timer-controls">
+                    <button class="btn-timer" id="startBtn">Study</button>
+                    <button class="btn-timer" id="restBtn">Rest</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="playlist-section" id="playlist">
+            <div class="playlist-container">
+                <h2>Study playlist</h2>
+                <iframe 
+                    style="border-radius:12px" 
+                    src="https://open.spotify.com/embed/playlist/37i9dQZF1DX8NTLI2TtZa6?utm_source=generator&theme=0" 
+                    width="100%" 
+                    height="380" 
+                    frameBorder="0" 
+                    allowfullscreen="" 
+                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+                    loading="lazy">
+                </iframe>
+            </div>
+            <div class="study-illustration">
+                <img src="images/study1.gif" alt="Study illustration">
+            </div>
+        </section>
+    </main>
+
+    
+
+    <script src="script.js"></script>
+</body>
+</html>

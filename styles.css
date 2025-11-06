@@ -1,0 +1,470 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-blue: #2C6CB0;
+    --light-blue: #89CFF0;
+    --bg-blue: rgba(193, 225, 255, 0.9);
+    --white: #FFFFFF;
+    --black: #000000;
+    --text-gray: #757575;
+    --border-gray: #D9D9D9;
+    --input-bg: #FFFFFF;
+}
+
+body.dark-mode {
+    --primary-blue: #5A8FD4;
+    --light-blue: #A3DBFF;
+    --bg-blue: rgba(30, 58, 95, 0.9);
+    --white: #1E293B;
+    --black: #F1F5F9;
+    --text-gray: #94A3B8;
+    --border-gray: #475569;
+    --input-bg: #334155;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--white);
+    color: var(--black);
+    line-height: 1.5;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Navigation */
+.navbar {
+    background-color: var(--white);
+    padding: 0.75rem 0; /* smaller vertical padding */
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.nav-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 2rem; /* smaller side padding */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo img {
+    height: 90px; /* make logo smaller */
+    width: auto;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+    align-items: center;
+}
+
+.nav-links a {
+    color: var(--primary-blue);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1.1rem; /* slightly smaller font */
+    transition: opacity 0.3s;
+}
+
+.dark-mode-toggle {
+    background: var(--primary-blue);
+    border: none;
+    padding: 0.5rem 1rem; /* smaller button */
+    border-radius: 6px;
+    cursor: pointer;
+    transition: transform 0.3s;
+    box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.05);
+    
+}
+
+.moon-icon {
+    font-size: 1.25rem;
+}
+
+
+/* Hero Section */
+.hero {
+    padding: 2rem 5rem;
+}
+
+.hero h1 {
+    font-size: 4rem;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: -0.02em;
+    color: var(--light-blue);
+}
+
+/* Main Container */
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 5rem 3rem;
+}
+
+/* Task Sections Grid */
+.content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.add-task-section,
+.my-tasks-section {
+    background: var(--bg-blue);
+    padding: 2rem 2.5rem;
+    border-radius: 37px;
+}
+
+h2 {
+    color: var(--primary-blue);
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+}
+
+/* Form Styling */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--primary-blue);
+    font-weight: 500;
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border-gray);
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+    background: var(--input-bg);
+    color: var(--black);
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 0.75rem;
+    background: var(--primary-blue);
+    color: #F5F5F5;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: opacity 0.3s;
+}
+
+.btn-primary:hover {
+    opacity: 0.9;
+}
+
+/* Tasks Header */
+.tasks-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.filter-btn {
+    padding: 0.75rem 0.75rem;
+    background: var(--primary-blue);
+    border: none;
+    border-radius: 8px;
+    color: #F5F5F5;
+    font-weight: 600;
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: opacity 0.3s;
+}
+
+.filter-btn:hover {
+    opacity: 0.9;
+}
+
+.filter-btn.active {
+    opacity: 1;
+    box-shadow: 0 2px 8px rgba(44, 108, 176, 0.3);
+}
+
+/* Task List */
+.tasks-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.task-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.25rem;
+    border-radius: 15px;
+    background: var(--white);
+    transition: transform 0.3s;
+}
+
+.task-item:hover {
+    transform: translateX(5px);
+}
+
+.task-item.completed .task-name {
+    text-decoration: line-through;
+    opacity: 0.5;
+}
+
+.task-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.task-name {
+    font-weight: 400;
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+    color: var(--black);
+}
+
+.task-subject {
+    font-size: 0.9375rem;
+    letter-spacing: -0.02em;
+    color: var(--black);
+    opacity: 0.8;
+}
+
+.task-actions {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.btn-icon {
+    width: 46px;
+    height: 46px;
+    border: none;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.complete-btn {
+    background: #10B981;
+    color: white;
+}
+
+.complete-btn:hover {
+    background: #059669;
+    transform: scale(1.1);
+}
+
+.delete-btn {
+    background: #EF4444;
+    color: white;
+}
+
+.delete-btn:hover {
+    background: #DC2626;
+    transform: scale(1.1);
+}
+
+/* Pomodoro Section */
+.pomodoro-section {
+    background: var(--bg-blue);
+    padding: 3rem;
+    border-radius: 37px;
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.pomodoro-section h2 {
+    font-size: 4rem;
+    line-height: 1.5;
+    margin-bottom: 2rem;
+}
+
+.timer-container {
+    background: var(--white);
+    padding: 2rem 3rem;
+    border-radius: 75px;
+    max-width: 936px;
+    margin: 0 auto;
+    box-shadow: 0px 4px 4px 5px rgba(0, 0, 0, 0.25);
+}
+
+body.dark-mode .timer-container {
+    background: var(--white);
+}
+
+.timer-display {
+    font-size: 8rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--primary-blue);
+    margin-bottom: 2rem;
+}
+
+.timer-controls {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+}
+
+.btn-timer {
+    padding: 0.75rem 1.5rem;
+    min-width: 150px;
+    height: 60px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.5rem;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: var(--primary-blue);
+    color: #F5F5F5;
+    box-shadow: 0 4px 10px rgba(44, 108, 176, 0.2);
+}
+
+.btn-timer:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+.timer-controls {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+
+/* Playlist Section */
+.playlist-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.playlist-container {
+    background: var(--bg-blue);
+    padding: 2rem;
+    border-radius: 37px;
+}
+
+.playlist-container h2 {
+    margin-bottom: 1rem;
+    font-size: 3rem;
+}
+
+.study-illustration {
+    text-align: center;
+}
+
+.study-illustration img {
+    max-width: 100%;
+    height: auto;
+}
+
+
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .content-grid,
+    .playlist-section {
+        grid-template-columns: 1fr;
+    }
+    
+    .nav-container,
+    .container {
+        padding-left: 2rem;
+        padding-right: 2rem;
+    }
+    
+    .hero {
+        padding: 2rem;
+    }
+    
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+    
+    .timer-display {
+        font-size: 5rem;
+    }
+    
+    .btn-timer {
+        font-size: 2rem;
+        min-width: 150px;
+        height: 60px;
+    }
+    
+    .pomodoro-section h2 {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .timer-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .btn-timer {
+        width: 100%;
+    }
+    
+    footer p {
+        font-size: 2rem;
+    }
+}
