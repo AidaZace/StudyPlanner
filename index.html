@@ -1,123 +1,171 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StudyBuddy - Focus, Learn, Succeed</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyBuddy — Focus & Learn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+
+  <!-- ═══ SCENE — video background + floating particles ═══ -->
+  <div class="scene">
+    <video class="scene-video" src="bg1.mp4" autoplay loop muted playsinline preload="auto"></video>
+    <div class="scene-overlay"></div>
+    <div class="scene-vignette"></div>
+
+    <div class="stars" id="stars"></div>
+    <div id="fireflies"></div>
+    <div id="leaves"></div>
+  </div>
+
+  <!-- ═══ PAGE ═══ -->
+  <div class="page">
+
     <nav class="navbar">
-        <div class="nav-container">
-            <div class="logo">
-                <img src="images/study-removebg-preview.png" alt="logo">
-            </div>
-            <ul class="nav-links">
-                <li><a href="#tasks">Tasks</a></li>
-                <li><a href="#timer">Pomodoro</a></li>
-                <li><a href="#playlist">Playlist</a></li>
-            </ul>
-            <button class="dark-mode-toggle" id="darkModeToggle">
-                <span class="moon-icon">🌙</span>
-            </button>
-        </div>
+      <div class="nav-container">
+        <div class="logo">Study<em>Buddy</em></div>
+        <ul class="nav-links">
+          <li><a href="#tasks">Tasks</a></li>
+          <li><a href="#timer">Timer</a></li>
+          <li><a href="#playlist">Playlist</a></li>
+        </ul>
+        <button class="dark-mode-toggle" id="darkModeToggle">
+          <span class="moon-icon">🌙</span>
+        </button>
+      </div>
     </nav>
 
+    <!-- HERO -->
     <header class="hero">
-        <h1>Focus, Learn, Succeed — Together.</h1>
+      <p class="hero-eyebrow">✦ your magical study companion ✦</p>
+      <h1>Focus, Learn,<br><em>Succeed.</em></h1>
+      <p class="hero-sub">The world is quiet. The night is soft. Let's begin.</p>
+
+      <div class="hero-gif">
+        <div class="hero-gif-inner">
+          <img
+            src="https://i.pinimg.com/originals/a7/e4/ea/a7e4ea8c0ef72453e096e4c69c3e9f78.gif"
+            alt="Ghibli study scene"
+            onerror="this.onerror=null; this.src='images/ghibli.gif'"
+          >
+        </div>
+        <p class="hero-gif-caption">somewhere cozy, studying hard</p>
+      </div>
+
+      <div class="scroll-hint">
+        <span>scroll</span>
+        <div class="scroll-line"></div>
+      </div>
     </header>
 
-    <main class="container">
-        <div class="content-grid" id="tasks">
-            <section class="add-task-section">
-                <h2>Add new task</h2>
-                <form id="taskForm">
-                    <div class="form-group">
-                        <label for="taskName">Task name</label>
-                        <input type="text" id="taskName" placeholder="Enter task name" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="subject">Subject</label>
-                        <input type="text" id="subject" placeholder="Enter subject">
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="dueDate">Due date</label>
-                            <input type="date" id="dueDate">
-                        </div>
-                        <div class="form-group">
-                            <label for="priority">Priority</label>
-                            <select id="priority" required>
-                                <option value="low">Low</option>
-                                <option value="medium" selected>Medium</option>
-                                <option value="high">High</option>
-                            </select>
-                        </div>
-                    </div>
-                    <button type="submit" class="btn-primary">Add task</button>
-                </form>
-            </section>
+    <!-- MAIN -->
+    <div class="main-wrap">
 
-            <section class="my-tasks-section">
-                <div class="tasks-header">
-                    <h2>My tasks</h2>
-                    <div class="filter-buttons">
-                        <button class="filter-btn active" data-filter="all">All</button>
-                        <button class="filter-btn" data-filter="active">Active</button>
-                        <button class="filter-btn" data-filter="complete">Complete</button>
-                    </div>
-                </div>
-                <div id="tasksList" class="tasks-list">
-                    <div class="task-item" data-priority="high">
-                        <div class="task-info">
-                            <span class="task-name">Task name</span>
-                            <span class="task-subject">Subject - Due Date - Priority</span>
-                        </div>
-                        <div class="task-actions">
-                            <button class="btn-icon complete-btn" title="Mark as complete">✓</button>
-                            <button class="btn-icon delete-btn" title="Delete task">✕</button>
-                        </div>
-                    </div>
-                </div>
-            </section>
+      <!-- Tasks -->
+      <div class="tasks-grid reveal" id="tasks">
+        <div class="card">
+          <h3 class="card-title"><span class="ct-icon">✦</span> New Task</h3>
+          <form id="taskForm">
+            <div class="fg">
+              <label for="taskName">Task Name</label>
+              <input type="text" id="taskName" placeholder="What needs to be done?" required>
+            </div>
+            <div class="fg">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" placeholder="e.g. Maths, History…">
+            </div>
+            <div class="form-row">
+              <div class="fg">
+                <label for="dueDate">Due Date</label>
+                <input type="date" id="dueDate">
+              </div>
+              <div class="fg">
+                <label for="priority">Priority</label>
+                <select id="priority">
+                  <option value="low">Low</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="high">High</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn-add">+ Add Task</button>
+          </form>
         </div>
 
-        <section class="pomodoro-section" id="timer">
-            <h2>Let's focus!</h2>
-            <div class="timer-container">
-                <div class="timer-display" id="timerDisplay">50:00</div>
-                <div class="timer-controls">
-                    <button class="btn-timer" id="startBtn">Study</button>
-                    <button class="btn-timer" id="restBtn">Rest</button>
-                </div>
-            </div>
-        </section>
+        <div class="card">
+          <h3 class="card-title"><span class="ct-icon">◎</span> My Tasks</h3>
+          <div class="filter-wrap">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="active">Active</button>
+            <button class="filter-btn" data-filter="complete">Done</button>
+          </div>
+          <div id="tasksList" class="tasks-list"></div>
+        </div>
+      </div>
 
-        <section class="playlist-section" id="playlist">
-            <div class="playlist-container">
-                <h2>Study playlist</h2>
-                <iframe 
-                    style="border-radius:12px" 
-                    src="https://open.spotify.com/embed/playlist/37i9dQZF1DX8NTLI2TtZa6?utm_source=generator&theme=0" 
-                    width="100%" 
-                    height="380" 
-                    frameBorder="0" 
-                    allowfullscreen="" 
-                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
-                    loading="lazy">
-                </iframe>
+      <!-- Pomodoro Timer -->
+      <div class="card timer-card reveal" id="timer">
+        <h3 class="card-title" style="justify-content:center">
+          <span class="ct-icon">◷</span> Let's Focus
+        </h3>
+        <div class="timer-inner">
+          <div class="ring-wrap">
+            <svg class="tsvg" viewBox="0 0 200 200">
+              <circle class="ttrack" cx="100" cy="100" r="90"/>
+              <circle class="tprog" id="timerProgress" cx="100" cy="100" r="90"/>
+            </svg>
+            <div class="tface">
+              <div class="tdisp" id="timerDisplay">50:00</div>
+              <div class="tmode" id="timerLabel">ready</div>
             </div>
-            <div class="study-illustration">
-                <img src="images/study1.gif" alt="Study illustration">
-            </div>
-        </section>
-    </main>
+          </div>
+          <div class="tbtns">
+            <button class="tbtn tbtn-study" id="startBtn">📚 Study</button>
+            <button class="tbtn tbtn-rest"  id="restBtn">🍵 Rest</button>
+          </div>
+        </div>
+      </div>
 
-    
+      <!-- Playlist + Illustration -->
+      <div class="bottom-grid reveal" id="playlist">
+        <div class="card">
+          <h3 class="card-title"><span class="ct-icon">♪</span> Study Playlist</h3>
+          <iframe
+            src="https://open.spotify.com/embed/playlist/37i9dQZF1DX8NTLI2TtZa6?utm_source=generator&theme=0"
+            width="100%" height="352"
+            style="border-radius:12px; display:block;"
+            frameBorder="0" allowfullscreen=""
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy">
+          </iframe>
+        </div>
 
-    <script src="script.js"></script>
+        <div class="card" style="align-items:center; justify-content:center; text-align:center">
+          <div class="gif-wrap" style="width:100%">
+            <img
+              src="https://i.pinimg.com/originals/a7/e4/ea/a7e4ea8c0ef72453e096e4c69c3e9f78.gif"
+              alt="Ghibli study"
+              onerror="this.onerror=null; this.src='images/ghibli1.gif'"
+              style="width:100%; display:block"
+            >
+          </div>
+          <p class="quote-txt">
+            "Always believe that something wonderful is about to happen."
+          </p>
+        </div>
+      </div>
+
+    </div><!-- end .main-wrap -->
+
+    <footer class="footer">
+      StudyBuddy &mdash; Focus, Learn, Succeed. The night is young and so are you.
+    </footer>
+
+  </div><!-- end .page -->
+
+  <script src="script.js"></script>
 </body>
 </html>
